@@ -9,7 +9,7 @@ config :five9s,
 ```
 Note: the s3_bucket is where you will place the following config files (if using :yml, this you will add these files to `config/five9s/`
 
-#### External Services
+#### external_services.json
 These services are used in your platform but are managed by 3rd parties.
 ```
 {
@@ -22,7 +22,7 @@ These services are used in your platform but are managed by 3rd parties.
 ```
 Options: `name` is the name that will appear on the status page. `status` has three options `ok`, `delay` and `error`
 
-#### Incidents
+#### incidents.json
 Any incidents that are reported with your platform.
 ```
 {
@@ -47,3 +47,75 @@ Options:
   * `timestamp`: when the incident started
   * `resolution_at` (optional - active incident if not present): the timestamp the incident was resolved
   * `resolution` (optional - active incident if not present): any text to include the resolution
+
+
+#### maintenance.json
+Any maintenance the is scheduled for you platform to undergo.
+
+```
+{
+  "maintenance": [
+    {
+      "name": "DB Cleanup",
+      "description": "We are going to improve are connection speed to our database",
+      "start_time": "2017-10-15T00:20:00Z",
+      "end_time": "2017-10-15T00:50:00Z",
+      "severity": "major",
+      "components": "Backend, API"
+    }
+  ]
+}
+```
+Options:
+  * `name`: the name that will appear on the status page
+  * `description`: the description that will appear on the status page
+  * `start_time`: the start time of the maintenance window
+  * `end_time`: the end time of the maintenance window
+  * `severity`: `major` or `minor`
+  * `components`: the component of your platform it will affect
+
+
+#### page.json
+The page data the be shown on your status page
+```
+{
+  "statusPageName": "Malartu",
+  "statusPageDescription": "Status page for Malartu",
+  "image": "https://s3.amazonaws.com/malartu.png"
+}
+```
+Options:
+  * `statusPageName`: The name that will appear on the status page title
+  * `statusPageDescription`: the description that will display on the status page
+  * `image`: image url to display on the status page
+
+
+
+#### pings.json
+Pings will send a http request every minute to URLs you set up to report uptime.
+```
+{
+  "pings": [
+    {
+      "name": "API",
+      "url": "http://localhost:4000/v0",
+      "status": 200,
+      "malartu": {
+        "uid": "uptime"
+      },
+      "zapier": "http://localhost:200/v0"
+    },
+    {
+      "name": "APP",
+      "url": "http://localhost:4000/url",
+      "status": 200
+    }
+  ]
+}
+```
+Options:
+  * `name`: The name of the ping that will display on the graphs ie API, Backend, etc.
+  * `url`: the URL to ping
+  * `malartu`: (optional) Use the [Malartu](https://www.malartu.co/) to persist and report you ping data
+    * `uid`: (optional) The [Malartu](https://www.malartu.co/) metric uid to save the data to
+  * `zapier`: (optional) the [Zapier](https://zapier.com/) endpoint to post data to in order to create a zapier workflow
